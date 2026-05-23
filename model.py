@@ -15,6 +15,6 @@ features = [float(x) for x in sys.argv[1:]]
 prediction = model.predict([features])
 
 if prediction[0] == 1:
-    print("Recommendation Result: Eligible")
+    print("Eligible")
 else:
-    print("Recommendation Result: Not Eligible")
+    print("Not Eligible")

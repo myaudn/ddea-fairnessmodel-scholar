@@ -5,6 +5,7 @@ $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $db->exec("
 CREATE TABLE IF NOT EXISTS prediction_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    applicant_name TEXT,
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
     attendance REAL,
     study_hours REAL,

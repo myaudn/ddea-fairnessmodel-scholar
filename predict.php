@@ -44,12 +44,12 @@ $result = shell_exec($command);
 
 $stmt = $db->prepare("
 INSERT INTO prediction_logs (
-    attendance, study_hours, internet_access, travel_time,
+    applicant_name, attendance, study_hours, internet_access, travel_time,
     parent_education, school_type, extra_activities,
     study_method, math_score, english_score, science_score,
     result
 ) VALUES (
-    ?, ?, ?, ?,
+    ?, ?, ?, ?, ?,
     ?, ?, ?,
     ?, ?, ?, ?,
     ?
@@ -57,6 +57,7 @@ INSERT INTO prediction_logs (
 ");
 
 $stmt->execute([
+$_POST['applicant_name'],
 $_POST['attendance_percentage'],
 $_POST['study_hours'],
 $_POST['internet_access'],
