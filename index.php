@@ -5,24 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DDEA Scholarship</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
 </head>
-<body style="overflow: hidden;">
-    <div class="banner"></div>
-    <div class="blocks">
-        <div style="height: 174px;"></div>
-        <div>
-            <p class="md">Scholarship Recommendation System Fairness-Aware ML Prototype</p>
+<body style="overflow: hidden; min-height: 100svh; display: grid; grid-template-columns: 5% 85% 10%">
+    <div style="border-right: 2px solid #244B61"></div>
+    <div style="padding-left: 32px;">
+        <div style="height: 120px;"></div>
+        <div style="width: 80%;">
+            <p style="font-size: 48px; font-weight: 700; margin-bottom: 20px;" class="special-gothic-expanded-one-regular">SCHOLARSHIP RECOMMENDATION SYSTEM <br>FAIRNESS-AWARE ML PROTOTYPE</p>
         </div>
-        <div>
-            <p>This system provides scholarship recommendation support using a fairness-aware machine learning approach with responsible AI monitoring principles.</p>
+        <div style="width: 80%;">
+            <p class="montserrat-400">This system provides scholarship recommendation support using a fairness-aware machine learning approach with responsible AI monitoring principles.</p>
         </div>
-        <!-- <span class="sm">Everyone</span>
-        <span class="sm" style="color: #FF0000; text-decoration: line-through;">have the same</span>
-        <span class="sm">deserve a fair chance for education.</span><br>
-        <span class="md">Find Yours <span style="text-decoration: underline;">Here!</span></span> -->
+        <div><a href="form.php" class="montserrat-600" style="padding: 8px 16px; border-radius: 24px; border: 2px solid #244B61">Register Here.</a></div>
     </div>
-    <div style="position: absolute; bottom: 0; right: 0; background-color: #244B61; height: 128px; width: 264px; border-radius: 48px 0 0 0; padding: 16px;">
-        <a href="form.php" class="sm" style="color: #FCFBF0; border: 3px solid #FCFBF0; margin: 12px 0 0 0; padding: 0 12px; border-radius: 32px">Go to Form</a>
-    </div>
+    <div style="background-color: #244B61; border-radius: 32px 0 0 32px;"></div>
 </body>
 </html>
