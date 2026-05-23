@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/database.php';
 
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
@@ -41,6 +42,34 @@ $script = escapeshellarg(__DIR__ . DIRECTORY_SEPARATOR . 'model.py');
 $command = "$python $script " . implode(' ', $args) . ' 2>&1';
 $result = shell_exec($command);
 
+$stmt = $db->prepare("
+INSERT INTO prediction_logs (
+    attendance, study_hours, internet_access, travel_time,
+    parent_education, school_type, extra_activities,
+    study_method, math_score, english_score, science_score,
+    result
+) VALUES (
+    ?, ?, ?, ?,
+    ?, ?, ?,
+    ?, ?, ?, ?,
+    ?
+)
+");
+
+$stmt->execute([
+$_POST['attendance_percentage'],
+$_POST['study_hours'],
+$_POST['internet_access'],
+$_POST['travel_time'],
+$_POST['parent_education'],
+$_POST['school_type'],
+$_POST['extra_activities'],
+$_POST['study_method'],
+$_POST['math_score'],
+$_POST['english_score'],
+$_POST['science_score'],
+$result
+]);
 ?>
 
 <!DOCTYPE html>
