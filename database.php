@@ -6,6 +6,8 @@ $db->exec("
 CREATE TABLE IF NOT EXISTS prediction_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     applicant_name TEXT,
+    gender TEXT,
+    age REAL,
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
     attendance REAL,
     study_hours REAL,

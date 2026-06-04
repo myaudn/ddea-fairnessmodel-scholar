@@ -44,12 +44,12 @@ $result = shell_exec($command);
 
 $stmt = $db->prepare("
 INSERT INTO prediction_logs (
-    applicant_name, attendance, study_hours, internet_access, travel_time,
+    applicant_name, gender, age, attendance, study_hours, internet_access, travel_time,
     parent_education, school_type, extra_activities,
     study_method, math_score, english_score, science_score,
     result
 ) VALUES (
-    ?, ?, ?, ?, ?,
+    ?, ?, ?, ?, ?, ?, ?,
     ?, ?, ?,
     ?, ?, ?, ?,
     ?
@@ -58,6 +58,8 @@ INSERT INTO prediction_logs (
 
 $stmt->execute([
 $_POST['applicant_name'],
+$_POST['gender'],
+$_POST['age'],
 $_POST['attendance_percentage'],
 $_POST['study_hours'],
 $_POST['internet_access'],
@@ -81,9 +83,21 @@ $result
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div style="width: 60%; margin: 32px auto; padding: 12px; background-color: #244B61;">
-        <span style="font-weight: 600; color: #FCFBF0; border-radius: 8px;"><?php echo nl2br(htmlspecialchars($result)); ?></span>
+<body style="overflow: hidden; min-height: 100svh; display: grid; grid-template-columns: 5% 85% 10%">
+    <div style="border-right: 2px solid #244B61"></div>
+    <div style="width: 60%; margin: 32px auto; padding: 12px;" class="montserrat-400">
+        <?php if (trim($result) == 'Not Eligible') : ?>
+            <span>We appreciate your trial on this scholarship recommendation, but </span><br>
+            <span>Unfortunately, you are more likely <span style="font-weight: 700;">NOT ELIGIBLE</span> for this scholarship registration.</span>
+        <?php elseif (trim($result) == 'Eligible') : ?>
+            <span>We are thankful for your trial on this scholarship recommendation, and </span><br>
+            <span>We are glad to inform you that you are more likely <span style="font-weight: 700;">ELIGIBLE</span> for this scholarship registration.</span>
+        <?php endif; ?>
+        <br><br>
+        <span>However, this result is just a prediction and would not be 100% correct. Other factors such as total applicant and acceptance rate may affect the eligibility status at the actual scholarship registration.</span>
+        <br><br>
+        <a href="index.php" style="text-decoration: underline;">Back to home</a>
     </div>
+    <div style="background-color: #244B61; border-radius: 32px 0 0 32px;"></div>
 </body>
 </html>
